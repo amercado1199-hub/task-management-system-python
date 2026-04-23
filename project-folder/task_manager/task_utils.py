@@ -4,44 +4,51 @@ from task_manager.validation import (
     validate_due_date
 )
 
+
 def add_task(tasks, title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid title")
-        return
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
 
-    if not validate_task_description(description):
-        print("Invalid description")
-        return
+        task = {
+            "title": title,
+            "description": description,
+            "due_date": due_date,
+            "completed": False
+        }
 
-    if not validate_due_date(due_date):
-        print("Invalid due date")
-        return
+        tasks.append(task)
+        print("Task added successfully!")
 
-    task = {
-        "title": title,
-        "description": description,
-        "due_date": due_date,
-        "completed": False
-    }
+    except ValueError as e:
+        print(e)
 
-    tasks.append(task)
-    print("Task added!")
 
 def mark_task_as_complete(tasks, index):
-    if 0 <= index < len(tasks):
-        tasks[index]["completed"] = True
-        print("Task marked as complete!")
-    else:
-        print("Invalid task number")
+    try:
+        if 0 <= index < len(tasks):
+            tasks[index]["completed"] = True
+            print("Task marked as complete!")
+        else:
+            print("Invalid task number")
+    except Exception:
+        print("Invalid input")
+
 
 def view_pending_tasks(tasks):
     for i, task in enumerate(tasks):
         if not task["completed"]:
             print(f"{i}. {task['title']} (Due: {task['due_date']})")
 
+
 def calculate_progress(tasks):
     if len(tasks) == 0:
         return 0
 
-    completed = sum(1 for task in tasks if task["completed"])
-    return (completed / len(tasks)) * 100
+    completed_tasks = 0
+    for task in tasks:
+        if task["completed"]:
+            completed_tasks += 1
+
+    return (completed_tasks / len(tasks)) * 100

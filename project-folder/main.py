@@ -21,15 +21,14 @@ while True:
         title = input("Title: ")
         description = input("Description: ")
         due_date = input("Due Date: ")
-
         add_task(tasks, title, description, due_date)
 
     elif choice == "2":
         try:
-            index = int(input("Enter task number (starting at 0)"))
+            index = int(input("Enter task number: ")) - 1
             mark_task_as_complete(tasks, index)
         except ValueError:
-            print("Please enter a valid number")
+            print("Invalid input")
 
     elif choice == "3":
         view_pending_tasks(tasks)
